@@ -79,7 +79,11 @@ The create() method of the wrapper class is used to create objects for the uvm_o
 `handle_name = class_name :: type_id :: create("name",parent)`    
 
 **Syntax for component creation**   
-`handle_name = class_name :: type_id :: create("name")`   
+`handle_name = class_name :: type_id :: create("name")`    
+
+
+# Example to explain object and component creation    
+
 
 
 
