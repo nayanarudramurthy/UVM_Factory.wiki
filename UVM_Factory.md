@@ -10,27 +10,29 @@ As the name says, uvm_factory is used to create components and objects. UVM Fact
 Using a pre-defined factory macro both uvm_component and uvm_object must be registered with the factory.
 
 **Factory registration for uvm_component**  
-   class our_test extends uvm_test;
-   // factory registration for test
-   `uvm_component_utils(our_test)
-    ...
-    ...
-   endclass  
+
+      class our_test extends uvm_test;    
+      // factory registration for test    
+      `uvm_component_utils(our_test)   
+       ...   
+       ...    
+      endclass       
 
 
 **Factory registration for uvm_object**  
-     class reg_seq extends uvm_sequence #(seq_item);
-     // factory registration for sequence
-     `uvm_object_utils(reg_seq)
-      ...
-      ...
-    endclass
+
+     class reg_seq extends uvm_sequence #(seq_item);   
+     // factory registration for sequence     
+     `uvm_object_utils(reg_seq)    
+      ...    
+      ...    
+     endclass     
 
 
 
 
 ## Default constructor new()
-The constructors for uvm_object and uvm_components are a virtual method that is they have a fixed template that needs to be followed.  
+The constructors for uvm_object and uvm_components are a virtual methods that is they have a fixed template that needs to be followed.  
 
 **Constructor for uvm_component**  
 Two arguments are provided for the default constructor: name and parent.   
@@ -42,20 +44,21 @@ Two arguments are provided for the default constructor: name and parent.
 **Note**
 Any component whose parent is set to null becomes a child of uvm_top.  
  
-  class our_test extends uvm_test;
-  `uvm_component_utils(our_test)
-
-   // default constructor for test
-   function new(string name = "our_test", uvm_component parent = null)
-    super.new(name, parent);
-   endfunction
-  ...
-  ...
-  endclass
+     class our_test extends uvm_test;   
+    `uvm_component_utils(our_test)   
+   
+      // default constructor for test    
+      function new(string name = "our_test", uvm_component parent = null)   
+       super.new(name, parent);    
+      endfunction    
+     ...    
+     ...   
+    endclass     
 
 **Constructor for uvm_object**  
 
-In object we can only have one argument unlike component.  
+In an object, we can only have one argument, unlike a component. 
+ 
     class reg_seq extends uvm_sequence #(seq_item);
     `uvm_object_utils(reg_seq)
 
@@ -63,9 +66,9 @@ In object we can only have one argument unlike component.
      function new(string name = "reg_seq")
       super.new(name);
      endfunction
-    ...
-    ...
-   endclass  
+     ...
+     ...  
+    endclass  
 
 
 
