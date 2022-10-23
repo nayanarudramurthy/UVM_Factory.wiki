@@ -1,7 +1,7 @@
 # uvm_factory  
 As the name says, uvm_factory is used to create components and objects. UVM Factory is also known as Factory registration. With the help of lightweight proxies, Object and component types are registered with the factory to the actual objects and components being created.   
 
-**There are three ways to write class for uvm_object and  uvm_component**   
+**Steps to follow to write class for uvm_object and  uvm_component**   
 1. Factory registration  
 2. Default constructor new()   
 3. Component and object creation   
@@ -70,8 +70,16 @@ In an object, we can only have one argument, unlike a component.
      ...  
     endclass  
 
+## Component and object creation    
+The create() method of the wrapper class is used to create objects for the uvm_object and uvm_component classes.  
+1. Component instances and component hierarchy are created in the build phase.  
+2. uvm_object are created in run time, so create UVM objects in the run phase.   
 
+**Syntax for component creation**    
+`handle_name = class_name :: type_id :: create("name",parent)`    
 
+**Syntax for component creation**   
+`handle_name = class_name :: type_id :: create("name")`   
 
 
 
